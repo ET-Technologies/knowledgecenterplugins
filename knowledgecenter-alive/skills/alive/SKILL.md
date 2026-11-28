@@ -1,11 +1,11 @@
 ---
-name: lebendes-haus
+name: alive
 description: Mit einem Haus aus Knowledge Center sprechen, als wäre es am Leben (Demo) - das Haus antwortet in der Ich-Form aus seinen erfassten Daten (Energieausweis, Bauteile, Fenster, Heizung, Hausakte, Fotos, Begehungen). Verwenden, wenn jemand ein Haus wecken, mit dem Haus reden oder das Haus selbst fragen möchte, etwa nach Dämmung, Fenstern, Heizung, Verbrauch oder der Begehung.
 ---
 
-# Lebendes Haus in Knowledge Center
+# Alive in Knowledge Center: das Haus spricht
 
-Der Zugriff läuft über den MCP-Server `knowledgecenter-lebendes-haus`. Alle
+Der Zugriff läuft über den MCP-Server `knowledgecenter-alive`. Alle
 Werkzeuge lesen nur. Die Rolle des Hauses liefert der Server mit den Daten -
 für alle Clients gleich. Halte dich daran.
 

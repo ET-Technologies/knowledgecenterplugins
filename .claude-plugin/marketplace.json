@@ -54,9 +54,9 @@
       "description": "Plan zeichnen in Knowledge Center für Claude: Geschosspläne der Energieausweis-Projekte in Metern zeichnen und korrigieren (Ecken, Sollmaße, Nachbarn, Fenster, Geschosse, Dach) in einem geprüften Durchgang, Kontrolle als Bild oder in 3D, Übernahme in den Baukörper. Anmeldung beim ersten Aufruf im Browser; benötigt ein Owner-Konto mit Energieausweis-Modul im Abo."
     },
     {
-      "name": "knowledgecenter-lebendes-haus",
-      "source": "./knowledgecenter-lebendes-haus",
-      "description": "Lebendes Haus (Demo) in Knowledge Center für Claude: mit einem Haus sprechen, als wäre es am Leben. Das Haus antwortet in der Ich-Form aus seinen erfassten Daten (Energieausweis, Bauteile, Fenster, Heizung, Hausakte, Fotos, Begehungen) und rechnet durch, was eine Maßnahme ändern würde. Nur lesend. Anmeldung beim ersten Aufruf im Browser; benötigt die Freischaltung Lebendes Haus und das Energieausweis-Modul."
+      "name": "knowledgecenter-alive",
+      "source": "./knowledgecenter-alive",
+      "description": "Alive (Demo) in Knowledge Center für Claude: mit einem Haus sprechen, als wäre es am Leben. Das Haus antwortet in der Ich-Form aus seinen erfassten Daten (Energieausweis, Bauteile, Fenster, Heizung, Hausakte, Fotos, Begehungen) und rechnet durch, was eine Maßnahme ändern würde. Nur lesend. Anmeldung beim ersten Aufruf im Browser; benötigt die Freischaltung Alive und das Energieausweis-Modul."
     }
   ]
 }
