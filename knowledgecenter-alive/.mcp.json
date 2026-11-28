@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "knowledgecenter-alive": {
+      "type": "http",
+      "url": "https://www.knowledgecenter.at/api/mcp/alive"
+    }
+  }
+}

@@ -23,6 +23,7 @@ sind gemeinsam — der Server und der fachliche Arbeitsablauf sind dieselben.
 | `knowledgecenter-baustellen`         | Baustellen zusammenfassen, Fotos, Chatnachrichten und neue Aufgaben              | Persönliches Owner-Konto mit Baustellenmodul   |
 | `knowledgecenter-angebote`           | Angebote berechnen, als Karte prüfen, bearbeiten, freigeben und als PDF erzeugen | Persönliches Owner-Konto mit Angebotsmodul     |
 | `knowledgecenter-sales-pilot`        | Tagesübersicht, Gesprächsvorbereitung, Aktivitäten festhalten und abschließen    | Persönliches Owner-Konto mit Sales-Pilot-Modul |
+| `knowledgecenter-alive`              | Demo: mit einem Haus sprechen, als wäre es am Leben – nur lesend                 | Freischaltung Alive und Energieausweis-Modul   |
 
 Weitere Bereiche folgen als eigene Plugins.
 
@@ -59,6 +60,7 @@ claude plugin install knowledgecenter-eingangsrechnungen@entrich-technologies
 claude plugin install knowledgecenter-baustellen@entrich-technologies
 claude plugin install knowledgecenter-angebote@entrich-technologies
 claude plugin install knowledgecenter-sales-pilot@entrich-technologies
+claude plugin install knowledgecenter-alive@entrich-technologies
 ```
 
 Dann einfach eine Frage stellen, z. B. _„Welche Gutachten-Typen gibt es?"_.
@@ -95,6 +97,7 @@ codex plugin add knowledgecenter-eingangsrechnungen@entrich-technologies
 codex plugin add knowledgecenter-baustellen@entrich-technologies
 codex plugin add knowledgecenter-angebote@entrich-technologies
 codex plugin add knowledgecenter-sales-pilot@entrich-technologies
+codex plugin add knowledgecenter-alive@entrich-technologies
 ```
 
 Beim ersten Aufruf meldet sich Codex bei Knowledge Center an (OAuth im
@@ -119,6 +122,7 @@ Server-Adresse des gewünschten Bereichs eintragen:
 - Baustellen (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/baustellen`
 - Angebote: `https://www.knowledgecenter.at/api/mcp/angebote`
 - Sales Pilot (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/sales-pilot`
+- Alive (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/alive`
 
 ChatGPT öffnet anschließend die Anmeldung bei Knowledge Center.
 
@@ -219,7 +223,7 @@ MCP-Verbindung zu `https://www.knowledgecenter.at/api/mcp/energieausweis`
 | `ea_zuordnungen_setzen`            | Fenster an Wände mit Stückzahl; „ersetzen" nur nach Rückfrage                                               |
 | `ea_konstruktionen_ableiten`       | Zauberstab: Konstruktionen aus Flächen gruppieren, Vorschau oder anwenden                                   |
 | `ea_export_xml`                    | Ecotech-XML, Link 24 h gültig, mit Mengen-Meldungen                                                         |
-| `ea_fotos_uebersicht`              | Fotos nach Kategorie mit `[foto:id]`, auch aus der Energie-App am Handy                                      |
+| `ea_fotos_uebersicht`              | Fotos nach Kategorie mit `[foto:id]`, auch aus der Energie-App am Handy                                     |
 | `ea_foto_ansehen`                  | Foto als Bild ansehen (verkleinert) — z. B. Typenschild ablesen, Rahmen/Verglasung erkennen                 |
 | `ea_foto_beschriften`              | Beschreibung oder Kategorie eines Fotos ändern                                                              |
 | `ea_fotos_hochladen`               | Ein im Chat angehängtes Foto (ChatGPT) mit Kategorie übernehmen, ein Aufruf je Foto                         |
@@ -491,7 +495,46 @@ Vertriebssperre ändert Version 0.1.0 nicht, gelöscht wird nichts.
 veröffentlichen, dann das Plugin. Für ChatGPT ist noch keine eigene App
 registriert; bis dahin dort die Server-Adresse im Developer mode eintragen.
 
+## Plugin „knowledgecenter-alive"
+
+Demo, Version 0.1.0: Der Benutzer spricht mit einem Haus, als wäre es am
+Leben. Das Haus antwortet in der Ich-Form aus den Daten, die in Knowledge
+Center über es erfasst sind. Alle Werkzeuge lesen nur.
+
+Neu ist ein einziges Werkzeug; alles Weitere sind die bekannten Lese-Werkzeuge
+des Energieausweis-Plugins, unverändert und unter ihrem Namen.
+
+| Werkzeug                                  | Zweck                                                                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `haus_wecken`                             | Rolle und alles, was das Haus über sich weiß: Projektstand, Hausakte, letzte Berechnung, Fotos, Begehungen |
+| `ea_haeuser_suchen`, `ea_projekte_suchen` | Haus finden                                                                                                |
+| `ea_fotos_uebersicht`, `ea_foto_ansehen`  | Das Haus sieht sich selbst an                                                                              |
+| `ea_begehung_lesen`                       | Was bei der Begehung notiert und diktiert wurde                                                            |
+| `ea_produkte_vergleichen`                 | Was neue Fenster, Dämmung, Heizung oder PV ändern würden (Demo-Werte)                                      |
+
+MCP-Endpunkt: `https://www.knowledgecenter.at/api/mcp/alive`. Der
+Bereich hat einen eigenen Schalter (`living_house` in den Features des Kontos)
+und braucht das Energieausweis-Modul. Er ist bewusst nicht Teil des
+Sammelendpunkts `/api/mcp`: Im Chat stehen nur diese lesenden Werkzeuge, damit
+das Modell in der Rolle bleibt.
+
+Die Rolle liefert der Server im Ergebnis von `haus_wecken`. Sie verlangt:
+nur Fakten aus den Daten, berechnete Werte als Demo kennzeichnen, bei
+Förderung und Recht an den Energieberater verweisen, auf die Frage nach der
+KI ehrlich antworten.
+
+**claude.ai:** eigenen Konnektor mit der Adresse oben anlegen und im
+Demo-Chat nur diesen einschalten (den Sammelkonnektor aus). **ChatGPT:** Für
+den Bereich ist noch keine eigene App registriert; bis dahin die
+Server-Adresse im Developer mode eintragen. ChatGPT zeigt Bilder aus
+Werkzeug-Antworten nicht an.
+
+Einstieg: „Wecke das Haus in der Dorfstraße auf, ich möchte mit ihm sprechen.“
+
 ## Versionen
+
+- **Alive 0.1.0** — `haus_wecken` und sechs freigegebene
+  Lese-Werkzeuge des Energieausweises; die Rolle des Hauses kommt vom Server.
 
 - **Sales Pilot 0.1.0** — fünf Werkzeuge: Tagesübersicht, Kunde aus
   Vertriebssicht, Aktivität anlegen und mit Folgeschritt abschließen, erlaubte
