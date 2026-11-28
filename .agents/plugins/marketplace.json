@@ -113,10 +113,10 @@
       "category": "Productivity"
     },
     {
-      "name": "knowledgecenter-living-house",
+      "name": "knowledgecenter-lebendes-haus",
       "source": {
         "source": "local",
-        "path": "./knowledgecenter-living-house"
+        "path": "./knowledgecenter-lebendes-haus"
       },
       "policy": {
         "installation": "AVAILABLE",

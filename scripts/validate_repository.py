@@ -20,7 +20,7 @@ PLUGIN_NAMES = (
     "knowledgecenter-baustellen",
     "knowledgecenter-angebote",
     "knowledgecenter-sales-pilot",
-    "knowledgecenter-living-house",
+    "knowledgecenter-lebendes-haus",
 )
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 

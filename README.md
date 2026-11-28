@@ -12,18 +12,18 @@ lesen `.codex-plugin/`. Eine registrierte ChatGPT-App wird, soweit vorhanden,
 Lediglich die MCP-Verbindung (`.mcp.json`), der Skill (`skills/`) und die Assets
 sind gemeinsam — der Server und der fachliche Arbeitsablauf sind dieselben.
 
-| Plugin                               | Bereich                                                                          | Voraussetzung                                       |
-| ------------------------------------ | -------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `knowledgecenter-gutachten`          | Gutachten, Aktenvermerke, Protokolle, Stellungnahmen                             | Gutachten-Modul im Abo                              |
-| `knowledgecenter-energieausweis`     | Energieausweis-Projekte: Bauteile, Fenster, Konstruktionen, Ecotech-XML, EcoBook | Energieausweis-Modul im Abo                         |
-| `knowledgecenter-energie-plan`       | Geschosspläne zeichnen: Ecken, Sollmaße, Fenster, Geschosse, Dach – in Metern    | Energieausweis-Modul im Abo                         |
-| `knowledgecenter-buero-branding`     | Büroprofil, Briefpapier und Kontaktdaten                                         | Owner-Konto                                         |
-| `knowledgecenter-zeiterfassung`      | Ausschließlich eigene Arbeitszeiten starten, beenden und korrigieren             | Persönliches Owner-Konto in Version 1               |
-| `knowledgecenter-eingangsrechnungen` | Eingangsrechnungen prüfen, Fälligkeiten, Auswertungen und Zahlungsvermerke       | Owner-Konto mit Eingangsrechnungs-Modul             |
-| `knowledgecenter-baustellen`         | Baustellen zusammenfassen, Fotos, Chatnachrichten und neue Aufgaben              | Persönliches Owner-Konto mit Baustellenmodul        |
-| `knowledgecenter-angebote`           | Angebote berechnen, als Karte prüfen, bearbeiten, freigeben und als PDF erzeugen | Persönliches Owner-Konto mit Angebotsmodul          |
-| `knowledgecenter-sales-pilot`        | Tagesübersicht, Gesprächsvorbereitung, Aktivitäten festhalten und abschließen    | Persönliches Owner-Konto mit Sales-Pilot-Modul      |
-| `knowledgecenter-living-house`       | Demo: mit einem Haus sprechen, als wäre es am Leben – nur lesend                 | Freischaltung Living House und Energieausweis-Modul |
+| Plugin                               | Bereich                                                                          | Voraussetzung                                        |
+| ------------------------------------ | -------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `knowledgecenter-gutachten`          | Gutachten, Aktenvermerke, Protokolle, Stellungnahmen                             | Gutachten-Modul im Abo                               |
+| `knowledgecenter-energieausweis`     | Energieausweis-Projekte: Bauteile, Fenster, Konstruktionen, Ecotech-XML, EcoBook | Energieausweis-Modul im Abo                          |
+| `knowledgecenter-energie-plan`       | Geschosspläne zeichnen: Ecken, Sollmaße, Fenster, Geschosse, Dach – in Metern    | Energieausweis-Modul im Abo                          |
+| `knowledgecenter-buero-branding`     | Büroprofil, Briefpapier und Kontaktdaten                                         | Owner-Konto                                          |
+| `knowledgecenter-zeiterfassung`      | Ausschließlich eigene Arbeitszeiten starten, beenden und korrigieren             | Persönliches Owner-Konto in Version 1                |
+| `knowledgecenter-eingangsrechnungen` | Eingangsrechnungen prüfen, Fälligkeiten, Auswertungen und Zahlungsvermerke       | Owner-Konto mit Eingangsrechnungs-Modul              |
+| `knowledgecenter-baustellen`         | Baustellen zusammenfassen, Fotos, Chatnachrichten und neue Aufgaben              | Persönliches Owner-Konto mit Baustellenmodul         |
+| `knowledgecenter-angebote`           | Angebote berechnen, als Karte prüfen, bearbeiten, freigeben und als PDF erzeugen | Persönliches Owner-Konto mit Angebotsmodul           |
+| `knowledgecenter-sales-pilot`        | Tagesübersicht, Gesprächsvorbereitung, Aktivitäten festhalten und abschließen    | Persönliches Owner-Konto mit Sales-Pilot-Modul       |
+| `knowledgecenter-lebendes-haus`      | Demo: mit einem Haus sprechen, als wäre es am Leben – nur lesend                 | Freischaltung Lebendes Haus und Energieausweis-Modul |
 
 Weitere Bereiche folgen als eigene Plugins.
 
@@ -60,7 +60,7 @@ claude plugin install knowledgecenter-eingangsrechnungen@entrich-technologies
 claude plugin install knowledgecenter-baustellen@entrich-technologies
 claude plugin install knowledgecenter-angebote@entrich-technologies
 claude plugin install knowledgecenter-sales-pilot@entrich-technologies
-claude plugin install knowledgecenter-living-house@entrich-technologies
+claude plugin install knowledgecenter-lebendes-haus@entrich-technologies
 ```
 
 Dann einfach eine Frage stellen, z. B. _„Welche Gutachten-Typen gibt es?"_.
@@ -97,7 +97,7 @@ codex plugin add knowledgecenter-eingangsrechnungen@entrich-technologies
 codex plugin add knowledgecenter-baustellen@entrich-technologies
 codex plugin add knowledgecenter-angebote@entrich-technologies
 codex plugin add knowledgecenter-sales-pilot@entrich-technologies
-codex plugin add knowledgecenter-living-house@entrich-technologies
+codex plugin add knowledgecenter-lebendes-haus@entrich-technologies
 ```
 
 Beim ersten Aufruf meldet sich Codex bei Knowledge Center an (OAuth im
@@ -122,7 +122,7 @@ Server-Adresse des gewünschten Bereichs eintragen:
 - Baustellen (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/baustellen`
 - Angebote: `https://www.knowledgecenter.at/api/mcp/angebote`
 - Sales Pilot (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/sales-pilot`
-- Living House (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/living-house`
+- Lebendes Haus (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/lebendes-haus`
 
 ChatGPT öffnet anschließend die Anmeldung bei Knowledge Center.
 
@@ -495,29 +495,30 @@ Vertriebssperre ändert Version 0.1.0 nicht, gelöscht wird nichts.
 veröffentlichen, dann das Plugin. Für ChatGPT ist noch keine eigene App
 registriert; bis dahin dort die Server-Adresse im Developer mode eintragen.
 
-## Plugin „knowledgecenter-living-house"
+## Plugin „knowledgecenter-lebendes-haus"
 
 Demo, Version 0.1.0: Der Benutzer spricht mit einem Haus, als wäre es am
 Leben. Das Haus antwortet in der Ich-Form aus den Daten, die in Knowledge
-Center über es erfasst sind, und in der Sprache des Benutzers. Werkzeugnamen
-und Beschreibungen sind englisch. Alle Werkzeuge lesen nur.
+Center über es erfasst sind. Alle Werkzeuge lesen nur.
 
-| Werkzeug              | Zweck                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `house_find`          | Haus nach Name, Straße, Ort oder PLZ suchen                                                             |
-| `house_wake_up`       | Rolle und alles, was das Haus über sich weiß: Stammdaten, Hülle, Fenster, Heizung, Hausakte, Berechnung |
-| `house_photos`        | Fotos des Hauses nach Kategorie                                                                         |
-| `house_look_at_photo` | Ein Foto als Bild ansehen                                                                               |
-| `house_inspection`    | Eine Begehung lesen: Abschnitte, Fotonotizen, Diktat                                                    |
-| `house_what_if`       | Was neue Fenster, Dämmung, Heizung oder PV ändern würden (Demo-Werte)                                   |
+Neu ist ein einziges Werkzeug; alles Weitere sind die bekannten Lese-Werkzeuge
+des Energieausweis-Plugins, unverändert und unter ihrem Namen.
 
-MCP-Endpunkt: `https://www.knowledgecenter.at/api/mcp/living-house`. Der
+| Werkzeug                                  | Zweck                                                                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `haus_wecken`                             | Rolle und alles, was das Haus über sich weiß: Projektstand, Hausakte, letzte Berechnung, Fotos, Begehungen |
+| `ea_haeuser_suchen`, `ea_projekte_suchen` | Haus finden                                                                                                |
+| `ea_fotos_uebersicht`, `ea_foto_ansehen`  | Das Haus sieht sich selbst an                                                                              |
+| `ea_begehung_lesen`                       | Was bei der Begehung notiert und diktiert wurde                                                            |
+| `ea_produkte_vergleichen`                 | Was neue Fenster, Dämmung, Heizung oder PV ändern würden (Demo-Werte)                                      |
+
+MCP-Endpunkt: `https://www.knowledgecenter.at/api/mcp/lebendes-haus`. Der
 Bereich hat einen eigenen Schalter (`living_house` in den Features des Kontos)
 und braucht das Energieausweis-Modul. Er ist bewusst nicht Teil des
-Sammelendpunkts `/api/mcp`: Im Chat stehen nur die `house_*`-Werkzeuge, damit
+Sammelendpunkts `/api/mcp`: Im Chat stehen nur diese lesenden Werkzeuge, damit
 das Modell in der Rolle bleibt.
 
-Die Rolle liefert der Server im Ergebnis von `house_wake_up`. Sie verlangt:
+Die Rolle liefert der Server im Ergebnis von `haus_wecken`. Sie verlangt:
 nur Fakten aus den Daten, berechnete Werte als Demo kennzeichnen, bei
 Förderung und Recht an den Energieberater verweisen, auf die Frage nach der
 KI ehrlich antworten.
@@ -532,8 +533,8 @@ Einstieg: „Wecke das Haus in der Dorfstraße auf, ich möchte mit ihm sprechen
 
 ## Versionen
 
-- **Living House 0.1.0** — sechs lesende Werkzeuge mit englischen Namen; die
-  Rolle des Hauses kommt vom Server.
+- **Lebendes Haus 0.1.0** — `haus_wecken` und sechs freigegebene
+  Lese-Werkzeuge des Energieausweises; die Rolle des Hauses kommt vom Server.
 
 - **Sales Pilot 0.1.0** — fünf Werkzeuge: Tagesübersicht, Kunde aus
   Vertriebssicht, Aktivität anlegen und mit Folgeschritt abschließen, erlaubte

@@ -1,7 +1,7 @@
 {
-  "name": "knowledgecenter-living-house",
+  "name": "knowledgecenter-lebendes-haus",
   "version": "0.1.0",
-  "description": "Living House (Demo) in Knowledge Center für ChatGPT und Codex: mit einem Haus sprechen, als wäre es am Leben. Das Haus antwortet in der Ich-Form aus seinen erfassten Daten – Energieausweis, Bauteile, Fenster, Heizung, Hausakte, Fotos, Begehungen. Nur lesend. Anmeldung beim ersten Aufruf im Browser (OAuth), kein Key nötig.",
+  "description": "Lebendes Haus (Demo) in Knowledge Center für ChatGPT und Codex: mit einem Haus sprechen, als wäre es am Leben. Das Haus antwortet in der Ich-Form aus seinen erfassten Daten – Energieausweis, Bauteile, Fenster, Heizung, Hausakte, Fotos, Begehungen. Nur lesend. Anmeldung beim ersten Aufruf im Browser (OAuth), kein Key nötig.",
   "author": {
     "name": "Entrich Technologies GmbH",
     "email": "erwin@entrich-technologies.com",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/ET-Technologies/knowledgecenterplugins",
   "keywords": [
     "haus",
-    "living-house",
+    "lebendes-haus",
     "energieausweis",
     "sanierung",
     "demo",
@@ -20,9 +20,9 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Knowledge Center Living House",
+    "displayName": "Knowledge Center Lebendes Haus",
     "shortDescription": "Mit einem Haus sprechen, als wäre es am Leben",
-    "longDescription": "Verbindet ChatGPT und Codex mit dem Bereich Living House von Knowledge Center (Demo). Ein Haus des eigenen Kontos wird geweckt und antwortet in der Ich-Form aus seinen erfassten Daten: Baujahr, Bauteile und U-Werte, Fenster, Heizung, Hausakte mit Arbeiten und echtem Verbrauch, Fotos und Begehungen. Auf Wunsch rechnet es durch, was neue Fenster, eine Dämmung, eine neue Heizung oder Photovoltaik ändern würden (Demo-Werte, kein gültiger Energieausweis). Nur lesend; Zugriff nur auf den eigenen Account. Benötigt die Freischaltung Living House und das Energieausweis-Modul.",
+    "longDescription": "Verbindet ChatGPT und Codex mit dem Bereich Lebendes Haus von Knowledge Center (Demo). Ein Haus des eigenen Kontos wird geweckt und antwortet in der Ich-Form aus seinen erfassten Daten: Baujahr, Bauteile und U-Werte, Fenster, Heizung, Hausakte mit Arbeiten und echtem Verbrauch, Fotos und Begehungen. Auf Wunsch rechnet es durch, was neue Fenster, eine Dämmung, eine neue Heizung oder Photovoltaik ändern würden (Demo-Werte, kein gültiger Energieausweis). Nur lesend; Zugriff nur auf den eigenen Account. Benötigt die Freischaltung Lebendes Haus und das Energieausweis-Modul.",
     "developerName": "Entrich Technologies GmbH",
     "category": "Productivity",
     "capabilities": ["Read"],

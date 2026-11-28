@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "knowledgecenter-living-house": {
-      "type": "http",
-      "url": "https://www.knowledgecenter.at/api/mcp/living-house"
-    }
-  }
-}
