@@ -388,14 +388,15 @@ gemeinsame MCP-Verbindung, den Skill `angebote-erstellen` und das Angebotsicon
 | `produkt_lesen`                | Katalogpreis, Einheit, Steuer und Preismodus lesen             |
 | `produkt_anlegen`              | Neuen Artikel auf Auftrag in den Katalog aufnehmen             |
 | `belegarten_auflisten`         | Aktive Belegarten und Standardvorlage anzeigen                 |
-| `belegart_lesen`               | Struktur, Textbausteine, Spalten und Darstellung lesen         |
+| `belegart_lesen`               | Struktur, Textbausteine, Spalten, Darstellung, KI-Regeln lesen |
 | `angebot_vorschau`             | Angaben prüfen und mit der Web-Logik berechnen, ohne Speichern |
 | `angebot_anlegen`              | Geprüftes Angebot auf Auftrag als Entwurf speichern            |
 | `angebote_suchen`              | Angebote suchen, nach Status, Kunde, Datum filtern             |
-| `angebot_lesen`                | Gespeichertes Angebot mit laufenden Positionsnummern lesen     |
+| `angebot_lesen`                | Gespeichertes Angebot mit Positionsnummern und Diktat lesen    |
 | `angebot_kopie_vorschau`       | Gespeichertes Angebot als Vorlage für ein neues vorbereiten    |
 | `angebot_aendern`              | Titel, Datum, Gültigkeit, Notiz oder Kunde ändern              |
 | `angebot_position_anlegen`     | Position hinzufügen, optional an einer bestimmten Stelle       |
+| `angebot_positionen_anlegen`   | Mehrere Positionen in einem Schritt hinzufügen                 |
 | `angebot_position_aendern`     | Menge, Preis, Text, Einheit oder Steuer einer Position ändern  |
 | `angebot_position_loeschen`    | Position auf ausdrücklichen Auftrag entfernen                  |
 | `angebot_position_verschieben` | Reihenfolge ändern, ohne Mengen, Preise oder Summen            |
@@ -532,6 +533,24 @@ Werkzeug-Antworten nicht an.
 Einstieg: „Wecke das Haus in der Dorfstraße auf, ich möchte mit ihm sprechen.“
 
 ## Versionen
+
+- **Angebote 0.10.0** — `belegart_lesen` liefert die KI-Regeln der Belegart
+  (`ki_regeln`: Regeln, wahlweise nur bei bestimmten Stichwörtern, und
+  Beispiele). Das Büro pflegt sie im Web unter Belegart › KI-Regeln; nach
+  denselben wertet die Angebots-App ein Diktat aus. Der Skill liest die
+  Belegart, bevor er Positionen aus einem Diktat oder einer Beschreibung
+  zusammenstellt. Preise, Einheiten und Steuersätze kommen weiter aus dem
+  Katalog oder vom Nutzer. Benötigt den Web-Stand, in dem `belegart_lesen`
+  das Feld `ki_regeln` ausgibt; ohne ihn fehlt das Feld und gilt als nicht
+  gepflegt.
+  `angebot_lesen` und `render_angebot` liefern das `diktat` eines Angebots
+  (gesprochener Text, `gekuerzt`, `aufnahmen_offen`); neu ist
+  `angebot_positionen_anlegen` für bis zu 50 Positionen in einem Schritt,
+  alles oder nichts. Der Skill beschreibt dazu den Ablauf 2b „Positionen aus
+  dem Diktat“ — dorthin führt „Mit KI weiterarbeiten“ in der Angebots-App und
+  im Web. Benötigt den Web-Stand mit beidem; ohne ihn fehlt `diktat` und das
+  neue Werkzeug, der Skill weicht dann auf den eingefügten Text und
+  `angebot_position_anlegen` aus.
 
 - **Alive 0.1.0** — `haus_wecken` und sechs freigegebene
   Lese-Werkzeuge des Energieausweises; die Rolle des Hauses kommt vom Server.
