@@ -167,7 +167,8 @@ Müller“:
    storniertes gar nicht mehr ändern; inhaltliche Änderungen dann in der
    Web-App.
 4. **Ändern.** Auf Auftrag genau ein Werkzeug je Änderung, jeweils mit
-   `erwartet_stand` aus Schritt 2 bzw. der letzten Antwort:
+   `erwartet_stand` aus Schritt 2 bzw. der letzten Antwort. Für neue oder
+   geänderte Positionen und die Notiz gelten die `ki_regeln` aus Schritt 2:
    - `angebot_position_anlegen`: neue Position wie in Ablauf 1 Schritt 3,
      optional `an_stelle`.
    - `angebot_positionen_anlegen`: mehrere neue Positionen in einem Schritt
@@ -238,17 +239,21 @@ oder „Prüf die Positionen: Passt alles zum Diktat?“.
      hinweisen, der ganze Text steht im Web (`web_url`).
    - Fehlt das Feld `diktat` ganz (älterer Server), liefert der Server das
      Diktat noch nicht: den Nutzer bitten, den Text in den Chat zu kopieren.
-2. **Regeln der Belegart.** `belegart_lesen` einmal aufrufen und die
-   `ki_regeln` beachten wie in Ablauf 1 Schritt 2. Welche Belegart ein
-   gespeichertes Angebot hat, liefert der Server nicht mit: ohne Angabe gilt
-   die Standardvorlage; hat der Account mehrere passende Belegarten,
-   nachfragen.
+2. **Regeln der Belegart.** Die `ki_regeln` kommen mit `render_angebot` bzw.
+   `angebot_lesen` aus Schritt 1 mit (Aufbau wie in Ablauf 1 Schritt 2) und
+   gelten für dieses Angebot. Vor dem Zusammenstellen ganz lesen. Die
+   `beispiele` zeigen das gewünschte Ergebnis: Aufbau des Positionstexts und
+   Menge daran ausrichten (z. B. „zwei Mann, drei Stunden“ ist Menge 3, die
+   Personenzahl steht im Text). Fehlt das Feld `ki_regeln` (älterer Server),
+   `belegart_lesen` einmal aufrufen.
 3. **Positionen zusammenstellen** wie in Ablauf 1 Schritt 3: je Leistung
    zuerst `produkte_suchen`, Katalogartikel, wo es passende gibt. Mengen,
    Preise, Einheiten und Steuersätze nur aus Diktat, Katalog oder vom Nutzer;
-   fehlt etwas, nachfragen. Hat das Angebot schon Positionen, nichts doppelt
-   anlegen: mit dem Diktat vergleichen und nur nennen, was fehlt oder
-   abweicht.
+   fehlt etwas, nachfragen. Die Beschreibung eines Katalogartikels
+   unverändert übernehmen und nur ergänzen, was eine Regel verlangt; keine
+   eigenen Sätze dazuschreiben, nichts in Fließtext umformulieren. Hat das
+   Angebot schon Positionen, nichts doppelt anlegen: mit dem Diktat
+   vergleichen und nur nennen, was fehlt oder abweicht.
 4. **Anlegen.** Hat der Nutzer das Anlegen eindeutig beauftragt und ist alles
    geklärt, `angebot_positionen_anlegen` mit allen neuen Positionen in einem
    Aufruf, `erwartet_stand` aus Schritt 1 und einer neuen `anfrage_id`; sonst

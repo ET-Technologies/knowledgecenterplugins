@@ -534,6 +534,13 @@ Einstieg: „Wecke das Haus in der Dorfstraße auf, ich möchte mit ihm sprechen
 
 ## Versionen
 
+- **Angebote 0.10.1** — `angebot_lesen` und `render_angebot` liefern die
+  `ki_regeln` der Belegart gleich mit; ein eigener Aufruf von
+  `belegart_lesen` ist bei einem gespeicherten Angebot nicht mehr nötig. Der
+  Skill richtet Positionstext und Menge an den Beispielen aus und übernimmt
+  Katalogbeschreibungen unverändert. Ohne den passenden Web-Stand fehlt das
+  Feld; der Skill liest die Regeln dann wie bisher über `belegart_lesen`.
+
 - **Angebote 0.10.0** — `belegart_lesen` liefert die KI-Regeln der Belegart
   (`ki_regeln`: Regeln, wahlweise nur bei bestimmten Stichwörtern, und
   Beispiele). Das Büro pflegt sie im Web unter Belegart › KI-Regeln; nach
