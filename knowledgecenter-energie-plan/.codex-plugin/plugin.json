@@ -1,6 +1,6 @@
 {
   "name": "knowledgecenter-energie-plan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Plan zeichnen in Knowledge Center für ChatGPT und Codex: Geschosspläne der Energieausweis-Projekte in Metern zeichnen und korrigieren – Ecken, Sollmaße, Wand-Nachbarn, Fenster und Türen, Geschosse und Dach in einem geprüften Durchgang, Kontrolle als Bild oder interaktiv in 3D, danach Übernahme in den Baukörper. Anmeldung beim ersten Aufruf im Browser (OAuth), kein Key nötig.",
   "author": {
     "name": "Entrich Technologies GmbH",
