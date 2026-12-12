@@ -1,0 +1,43 @@
+{
+  "name": "knowledgecenter-vermietung",
+  "version": "0.2.0",
+  "description": "Interaktive Vermietung mit Monatsprüfung, Belegen, Sammelzuordnung und vorläufigem Jahresbericht. Buchungen vor dem Speichern prüfen und bei Bedarf zurücknehmen.",
+  "author": {
+    "name": "Entrich Technologies GmbH",
+    "email": "erwin@entrich-technologies.com",
+    "url": "https://www.knowledgecenter.at"
+  },
+  "homepage": "https://www.knowledgecenter.at",
+  "repository": "https://github.com/ET-Technologies/knowledgecenterplugins",
+  "keywords": [
+    "vermietung",
+    "miete",
+    "kontoauszug",
+    "belege",
+    "knowledge-center"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Knowledge Center Vermietung",
+    "shortDescription": "Mieten, Bankbuchungen und Belege abgleichen",
+    "longDescription": "Interaktive Vermietung mit Monatsprüfung, Belegen, Sammelzuordnung und vorläufigem Jahresbericht. Buchungen vor dem Speichern prüfen und bei Bedarf zurücknehmen.",
+    "developerName": "Entrich Technologies GmbH",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.knowledgecenter.at",
+    "privacyPolicyURL": "https://www.knowledgecenter.at/datenschutz",
+    "defaultPrompt": [
+      "Prüfe die Vermietung für den letzten Monat",
+      "Welche Mietzahlungen fehlen noch?",
+      "Prüfe den Kontoauszug und zeige mir die Zuordnungen vor dem Speichern"
+    ],
+    "brandColor": "#FF6B4A",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "screenshots": []
+  }
+}

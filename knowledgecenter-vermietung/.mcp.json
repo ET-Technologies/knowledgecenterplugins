@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "knowledgecenter-vermietung": {
+      "type": "http",
+      "url": "https://www.knowledgecenter.at/api/mcp/vermietung"
+    }
+  }
+}
