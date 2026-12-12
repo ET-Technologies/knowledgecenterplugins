@@ -19,6 +19,7 @@ sind gemeinsam — der Server und der fachliche Arbeitsablauf sind dieselben.
 | `knowledgecenter-energie-plan`       | Geschosspläne zeichnen: Ecken, Sollmaße, Fenster, Geschosse, Dach – in Metern    | Energieausweis-Modul im Abo                    |
 | `knowledgecenter-buero-branding`     | Büroprofil, Briefpapier und Kontaktdaten                                         | Owner-Konto                                    |
 | `knowledgecenter-zeiterfassung`      | Ausschließlich eigene Arbeitszeiten starten, beenden und korrigieren             | Persönliches Owner-Konto in Version 1          |
+| `knowledgecenter-vermietung`         | Mietzahlungen, Journal, CSV-Import, Bankabgleich und Belegzuordnung              | Vermietung ab Manager mit MCP-Zugang           |
 | `knowledgecenter-eingangsrechnungen` | Eingangsrechnungen prüfen, Fälligkeiten, Auswertungen und Zahlungsvermerke       | Owner-Konto mit Eingangsrechnungs-Modul        |
 | `knowledgecenter-baustellen`         | Baustellen zusammenfassen, Fotos, Chatnachrichten und neue Aufgaben              | Persönliches Owner-Konto mit Baustellenmodul   |
 | `knowledgecenter-angebote`           | Angebote berechnen, als Karte prüfen, bearbeiten, freigeben und als PDF erzeugen | Persönliches Owner-Konto mit Angebotsmodul     |
@@ -56,6 +57,7 @@ claude plugin install knowledgecenter-gutachten@entrich-technologies
 claude plugin install knowledgecenter-energieausweis@entrich-technologies
 claude plugin install knowledgecenter-energie-plan@entrich-technologies
 claude plugin install knowledgecenter-zeiterfassung@entrich-technologies
+claude plugin install knowledgecenter-vermietung@entrich-technologies
 claude plugin install knowledgecenter-eingangsrechnungen@entrich-technologies
 claude plugin install knowledgecenter-baustellen@entrich-technologies
 claude plugin install knowledgecenter-angebote@entrich-technologies
@@ -93,6 +95,7 @@ codex plugin marketplace add https://github.com/ET-Technologies/knowledgecenterp
 codex plugin add knowledgecenter-gutachten@entrich-technologies
 codex plugin add knowledgecenter-energieausweis@entrich-technologies
 codex plugin add knowledgecenter-zeiterfassung@entrich-technologies
+codex plugin add knowledgecenter-vermietung@entrich-technologies
 codex plugin add knowledgecenter-eingangsrechnungen@entrich-technologies
 codex plugin add knowledgecenter-baustellen@entrich-technologies
 codex plugin add knowledgecenter-angebote@entrich-technologies
@@ -118,6 +121,7 @@ Server-Adresse des gewünschten Bereichs eintragen:
 - Gutachten: `https://www.knowledgecenter.at/api/mcp/gutachten`
 - Energieausweis: `https://www.knowledgecenter.at/api/mcp/energieausweis`
 - Zeiterfassung: `https://www.knowledgecenter.at/api/mcp/zeiterfassung`
+- Vermietung (nach Web-Bereitstellung) unter `https://www.knowledgecenter.at/api/mcp/vermietung`
 - Eingangsrechnungen (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/eingangsrechnungen`
 - Baustellen (nach Web-Bereitstellung): `https://www.knowledgecenter.at/api/mcp/baustellen`
 - Angebote: `https://www.knowledgecenter.at/api/mcp/angebote`
@@ -809,3 +813,14 @@ Einstieg: „Wecke das Haus in der Dorfstraße auf, ich möchte mit ihm sprechen
 - **0.1.0** — Lesen, Diktat über Server-KI, Felder setzen, PDF
 
 © Entrich Technologies GmbH. Nutzung für Kunden von Knowledge Center.
+
+## Plugin „knowledgecenter-vermietung“
+
+Verfügbar für Konten mit aktivierter Vermietung ab der Rolle Manager und mit
+persönlichem MCP-Zugang. Die [Anleitung](knowledgecenter-vermietung/skills/vermietung/SKILL.md)
+beschreibt die Monatsprüfung, die Freigabe und die Rücknahme von Zuordnungen.
+Die interaktive Ansicht bietet zusätzlich einen vorläufigen Jahresbericht mit
+Vorjahresvergleich, Steuersimulation und PDF-Export in kompatiblen Clients.
+Der Endpunkt benötigt den Web-Stand mit dem Modul `vermietung` sowie die
+Datenbankmigrationen `20261212_rental_tenants_series.sql` und danach
+`20261213_rental_mcp.sql`. Die Installation löst keine Hintergrundläufe aus.

@@ -57,6 +57,11 @@
       "name": "knowledgecenter-alive",
       "source": "./knowledgecenter-alive",
       "description": "Alive (Demo) in Knowledge Center für Claude: mit einem Haus sprechen, als wäre es am Leben. Das Haus antwortet in der Ich-Form aus seinen erfassten Daten (Energieausweis, Bauteile, Fenster, Heizung, Hausakte, Fotos, Begehungen) und rechnet durch, was eine Maßnahme ändern würde. Nur lesend. Anmeldung beim ersten Aufruf im Browser; benötigt die Freischaltung Alive und das Energieausweis-Modul."
+    },
+    {
+      "name": "knowledgecenter-vermietung",
+      "source": "./knowledgecenter-vermietung",
+      "description": "Interaktive Vermietung mit Monatsprüfung, Belegen, Sammelzuordnung und vorläufigem Jahresbericht. Buchungen vor dem Speichern prüfen und bei Bedarf zurücknehmen."
     }
   ]
 }

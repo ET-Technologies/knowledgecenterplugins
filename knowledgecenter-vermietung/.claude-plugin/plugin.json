@@ -1,0 +1,19 @@
+{
+  "name": "knowledgecenter-vermietung",
+  "version": "0.2.0",
+  "description": "Interaktive Vermietung mit Monatsprüfung, Belegen, Sammelzuordnung und vorläufigem Jahresbericht. Buchungen vor dem Speichern prüfen und bei Bedarf zurücknehmen.",
+  "author": {
+    "name": "Entrich Technologies GmbH",
+    "email": "erwin@entrich-technologies.com",
+    "url": "https://www.knowledgecenter.at"
+  },
+  "homepage": "https://www.knowledgecenter.at",
+  "repository": "https://github.com/ET-Technologies/knowledgecenterplugins",
+  "keywords": [
+    "vermietung",
+    "miete",
+    "kontoauszug",
+    "belege",
+    "knowledge-center"
+  ]
+}
